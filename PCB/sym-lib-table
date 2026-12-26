@@ -1,0 +1,5 @@
+(sym_lib_table
+  (version 7)
+  (lib (name "xr25")(type "KiCad")(uri "${KIPRJMOD}/xr25.kicad_sym")(options "")(descr "XR25 dongle custom symbols"))
+  (lib (name "l9637")(type "KiCad")(uri "${KIPRJMOD}/l9637.kicad_sym")(options "")(descr ""))
+)

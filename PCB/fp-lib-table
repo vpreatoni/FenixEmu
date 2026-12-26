@@ -1,3 +1,4 @@
 (fp_lib_table
-  (lib (name "xr25")(type "KiCad")(uri "${KIPRJMOD}/xr25.pretty")(options "")(descr "XR25 dongle custom footprints"))
+  (version 7)
+  (lib (name "xr25")(type "KiCad")(uri "${KIPRJMOD}/xr25.pretty")(options "")(descr ""))
 )

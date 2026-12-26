@@ -91,9 +91,9 @@
   (pad "21" smd rect (at 0 1.725) (size 0.75 0.4) (layers "F.Cu" "F.Mask"))
   (pad "21" smd roundrect (at 0.275 -2.15) (size 0.2 0.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25) (tstamp c1d785a7-9aed-4f90-98d7-9080f02ea748))
   (pad "21" smd roundrect (at 0.275 2.15) (size 0.2 0.6) (layers "F.Cu" "F.Paste" "F.Mask") (roundrect_rratio 0.25) (tstamp 770a4c5f-dcd2-404b-beea-48a895dbb4e3))
-  (model "${KICAD7_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/Texas_VQFN-RHL-20_ThermalVias.wrl"
-    (offset (xyz 0 0 0))
-    (scale (xyz 1 1 1))
-    (rotate (xyz 0 0 0))
-  )
+	(model "${KIPRJMOD}/xr25.3dshapes/TPS61088_VQFN-20_RHL.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

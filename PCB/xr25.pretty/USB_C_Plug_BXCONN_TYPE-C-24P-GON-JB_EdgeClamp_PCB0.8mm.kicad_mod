@@ -61,4 +61,9 @@
   (fp_line (start 4.9 -1.5) (end 4.9 13.450000000000001) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (tstamp ecaf6198-e88b-4a4f-ae31-f29642ae2810))
   (fp_line (start 4.9 13.450000000000001) (end -4.9 13.450000000000001) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (tstamp 0767ca28-48ac-4af4-a714-cb0145ba5c63))
   (fp_line (start -4.9 13.450000000000001) (end -4.9 -1.5) (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (tstamp 9dfa75bd-0b94-4571-9ce6-8fd7ddd76462))
+	(model "${KIPRJMOD}/xr25.3dshapes/USB_C_Plug_BXCONN_TYPE-C-24P-GON-JB.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

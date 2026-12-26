@@ -196,4 +196,9 @@
   (pad "3" thru_hole circle (at 0 0) (size 2 2) (drill 1.4) (layers "*.Cu" "*.Mask") (tstamp 2e830fc1-a3d2-4ed3-afee-7b6cbd7dd623))
   (pad "4" thru_hole circle (at 2.54 0) (size 2 2) (drill 1.4) (layers "*.Cu" "*.Mask") (tstamp 2c636eb7-6aaa-49e7-bf61-938673003361))
   (pad "5" thru_hole circle (at 5.08 0) (size 2 2) (drill 1.4) (layers "*.Cu" "*.Mask") (tstamp baa3b29a-b45d-4e8f-83e4-8a1adaff0b74))
+	(model "${KIPRJMOD}/xr25.3dshapes/TerminalBlock_XY308-2.54-5P_P2.54mm.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

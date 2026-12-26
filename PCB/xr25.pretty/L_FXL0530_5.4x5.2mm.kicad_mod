@@ -39,4 +39,9 @@
     (stroke (width 0.05) (type solid)) (layer "F.CrtYd") (tstamp f23c76bd-ad7a-49a3-bb2e-eaf6cd44f252))
   (pad "1" smd rect (at -2.05 0) (size 1.9 2.5) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp 5a10bded-9be3-424f-a98d-daab8c275962))
   (pad "2" smd rect (at 2.05 0) (size 1.9 2.5) (layers "F.Cu" "F.Paste" "F.Mask") (tstamp aa8ac9ef-667d-4de3-ab69-b4ea38fb004b))
+	(model "${KIPRJMOD}/xr25.3dshapes/L_FXL0530_5.4x5.2mm.wrl"
+		(offset (xyz 0 0 0))
+		(scale (xyz 1 1 1))
+		(rotate (xyz 0 0 0))
+	)
 )

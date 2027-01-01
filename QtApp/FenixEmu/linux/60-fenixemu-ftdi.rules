@@ -1,0 +1,4 @@
+# Lets the logged-in user open FTDI adapters without root.
+# sudo cp 60-fenixemu-ftdi.rules /etc/udev/rules.d/
+# sudo udevadm control --reload-rules     (then unplug and replug the cable)
+SUBSYSTEM=="usb", ENV{DEVTYPE}=="usb_device", ATTR{idVendor}=="0403", ATTR{idProduct}=="6001|6014|6015", TAG+="uaccess"

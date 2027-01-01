@@ -188,7 +188,17 @@
            </widget>
           </item>
           <item>
-           <widget class="QComboBox" name="lengthCombo"/>
+           <widget class="QSpinBox" name="spinBoxLength">
+            <property name="minimum">
+             <number>10</number>
+            </property>
+            <property name="maximum">
+             <number>90</number>
+            </property>
+            <property name="value">
+             <number>39</number>
+            </property>
+           </widget>
           </item>
           <item>
            <widget class="QLabel" name="rateLabel">

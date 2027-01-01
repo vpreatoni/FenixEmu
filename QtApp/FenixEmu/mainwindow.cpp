@@ -50,9 +50,6 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     ui->statusbar->addPermanentWidget(m_counters);
 
-    for (int length = FrameWidget::MIN_LENGTH; length <= FrameWidget::MAX_LENGTH; ++length)
-        ui->lengthCombo->addItem(QString::number(length), length);
-    ui->lengthCombo->setCurrentIndex(ui->lengthCombo->findData(DEFAULT_FRAME_LENGTH));
     ui->frameWidget->setLength(DEFAULT_FRAME_LENGTH);
     for (int rate : FRAME_RATES)
         ui->rateCombo->addItem(tr("%1 Hz").arg(rate), rate);
@@ -60,8 +57,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     connect(ui->modeTabs, &QTabWidget::currentChanged, this, &MainWindow::selectMode);
     connect(ui->startButton, &QPushButton::clicked, this, [this] { setSending(!m_sending); });
-    connect(ui->lengthCombo, &QComboBox::currentIndexChanged, this,
-            [this] { ui->frameWidget->setLength(ui->lengthCombo->currentData().toInt()); });
+    connect(ui->spinBoxLength, &QSpinBox::valueChanged, ui->frameWidget, &FrameWidget::setLength);
     connect(ui->rateCombo, &QComboBox::currentIndexChanged, this,
             [this] { m_port.setPeriodicRate(ui->rateCombo->currentData().toInt()); });
     m_port.setPeriodicRate(DEFAULT_FRAME_RATE);
@@ -155,10 +151,7 @@ void MainWindow::loadSettings()
     if (rate >= 0)
         ui->rateCombo->setCurrentIndex(rate);
 
-    const int length = ui->lengthCombo->findData(settings.value(QStringLiteral("length")).toInt());
-    if (length < 0)
-        return;
-    ui->lengthCombo->setCurrentIndex(length);
+    ui->spinBoxLength->setValue(settings.value(QStringLiteral("length"), 39).toInt());
     const QByteArray bytes = QByteArray::fromHex(settings.value(QStringLiteral("bytes")).toString().toLatin1());
     if (bytes.size() == ui->frameWidget->length())
         ui->frameWidget->setFrame(bytes);
@@ -178,7 +171,7 @@ void MainWindow::openFile()
         ui->statusbar->showMessage(file.errorString());
         return;
     }
-    const Xr25Capture capture = Xr25Capture::parse(file.readAll(), FrameWidget::MIN_LENGTH, FrameWidget::MAX_LENGTH);
+    const Xr25Capture capture = Xr25Capture::parse(file.readAll(), 10, 90);
     if (capture.frames.isEmpty()) {
         ui->statusbar->showMessage(tr("No XR25 frames found in %1").arg(QFileInfo(path).fileName()));
         return;
@@ -216,7 +209,7 @@ void MainWindow::copyToEditor()
     if (index >= m_fileFrames.size())
         return;
     const QByteArray frame = m_fileFrames.at(index);
-    ui->lengthCombo->setCurrentIndex(ui->lengthCombo->findData(int(frame.size())));
+    ui->spinBoxLength->setValue(frame.size());
     ui->frameWidget->setFrame(frame);
 
     const bool wasSending = m_sending;
@@ -344,7 +337,7 @@ void MainWindow::updateUi()
     ui->copyButton->setEnabled(fromFile);
     ui->loopCheck->setEnabled(fromFile);
     ui->frameWidget->setEnabled(!fromFile);
-    ui->lengthCombo->setEnabled(!fromFile);
+    ui->spinBoxLength->setEnabled(!fromFile);
     ui->startButton->setEnabled(open);
     if (!open)
         m_sending = false;

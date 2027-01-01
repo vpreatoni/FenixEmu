@@ -331,13 +331,17 @@ void MainWindow::updateUi()
     ui->connectButton->setText(open ? tr("Disconnect") : tr("Connect"));
     ui->sendButton->setEnabled(open);
     ui->breakCheck->setEnabled(open);
+    // The whole XR25 tab needs an open port, whatever the source is
     const bool fromFile = ui->fileRadio->isChecked();
-    ui->fileRadio->setEnabled(!m_fileFrames.isEmpty());
-    ui->fileSlider->setEnabled(fromFile);
-    ui->copyButton->setEnabled(fromFile);
-    ui->loopCheck->setEnabled(fromFile);
-    ui->frameWidget->setEnabled(!fromFile);
-    ui->spinBoxLength->setEnabled(!fromFile);
+    ui->openButton->setEnabled(open);
+    ui->editorRadio->setEnabled(open);
+    ui->fileRadio->setEnabled(open && !m_fileFrames.isEmpty());
+    ui->fileSlider->setEnabled(open && fromFile);
+    ui->copyButton->setEnabled(open && fromFile);
+    ui->loopCheck->setEnabled(open && fromFile);
+    ui->frameWidget->setEnabled(open && !fromFile);
+    ui->spinBoxLength->setEnabled(open && !fromFile);
+    ui->rateCombo->setEnabled(open);
     ui->startButton->setEnabled(open);
     if (!open)
         m_sending = false;
